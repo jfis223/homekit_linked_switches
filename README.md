@@ -33,19 +33,19 @@ To uninstall, delete `/config/custom_components/homekit` and restart. The built-
 The override shadows the built-in integration completely, so **after every Home Assistant update, re-sync it** to the release you are running. A stale copy keeps running old bridge code, or fails to load if the internals it relies on have moved.
 
 ```bash
-make sync HA_VERSION=2026.11.0   # re-import upstream at that tag and re-apply the patch
-# then set the manifest version to 2026.11.0.1, bump requirements-test.txt to
-# the pytest-homeassistant-custom-component release that pins 2026.11.0, and:
+make sync HA_VERSION=2027.1.0   # re-import upstream at that tag and re-apply the patch
+# then set the manifest version to 2027.1.0.1, bump pytest-homeassistant in
+# requirements-test.txt to 2027.1.0 (and HAP-python to match the manifest), and:
 make install && make check && make patch
 ```
 
 The whole change lives in `patches/linked-switches.patch`: about 130 lines, mostly in `climate_base.py`, plus one call in each of `type_thermostats.py` and `type_heater_coolers.py`, and the manifest version. Patched spots are marked `[linked-switches patch]`. If a hunk stops applying after an upstream change, port it by hand and regenerate the patch with `make patch`.
 
-The current copy is home-assistant/core **2026.10.4**.
+The current copy is home-assistant/core **2026.12.2**.
 
 ## Development
 
-`make install` (needs [uv](https://docs.astral.sh/uv/); fetches Python 3.14) then `make check`. The tests build real HeaterCooler and Thermostat accessories against a driver with pyhap's networking patched out. Core's own `test_type_thermostats.py` and `test_type_heater_coolers.py` (132 tests) were also run against the patched copy at 2026.10.2 and pass; 2026.10.3 and 2026.10.4 left the integration unchanged.
+`make install` (needs [uv](https://docs.astral.sh/uv/); fetches Python 3.14) then `make check`. The tests build real HeaterCooler and Thermostat accessories against a driver with pyhap's networking patched out. The harness is core's own `pytest-homeassistant` package, released with Home Assistant at the same version. Core's `test_type_thermostats.py`, `test_type_heater_coolers.py`, `test_type_fans.py`, `test_type_switches.py`, `test_climate_util.py`, `test_accessories.py` and `test_get_accessories.py` (304 tests) were also run against the patched copy at 2026.12.2 and pass.
 
 ## License
 

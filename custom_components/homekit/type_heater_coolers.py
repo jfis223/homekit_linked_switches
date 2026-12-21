@@ -50,6 +50,10 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
+# [linked-switches patch] Name of the HeaterCooler service in a tile with
+# linked switches; see where it is set.
+HEATER_COOLER_SERVICE_NAME = "Climate"
+
 # HomeKit CurrentHeaterCoolerState values (per HomeKit spec)
 HC_INACTIVE, HC_IDLE, HC_HEATING, HC_COOLING = range(4)
 
@@ -235,7 +239,13 @@ class HeaterCooler(HomeKitClimateAccessory):
         serv = self.add_preload_service(SERV_HEATER_COOLER, chars)
 
         # Without a Name, iOS Control Center toggles Swing Mode instead of Active.
-        serv.configure_char(CHAR_NAME, value=self.display_name)
+        # [linked-switches patch] With switches in the tile, a Name equal to the
+        # accessory's leaves a large blank band above the dial on iOS 27.3, so
+        # the service gets a name of its own.
+        serv.configure_char(
+            CHAR_NAME,
+            value=HEATER_COOLER_SERVICE_NAME if self.linked_switches else self.display_name,
+        )
         self.char_active = serv.configure_char(CHAR_ACTIVE, value=0)
         self.char_current_state = serv.configure_char(
             CHAR_CURRENT_HEATER_COOLER_STATE, value=HC_INACTIVE

@@ -406,3 +406,22 @@ async def test_no_prefixes_or_fan_name_without_switches(
     assert fan is None or all(
         char.display_name != CHAR_CONFIGURED_NAME for char in fan.characteristics
     )
+
+
+async def test_heater_cooler_with_switches_gets_its_own_name(hass, hk_driver, night):
+    """A Name equal to the accessory's pads the iOS 27.3 tile, so it differs."""
+    set_climate(hass, [night])
+    acc = await start(hass, hk_driver, HeaterCooler)
+
+    name = acc.get_service(SERV_HEATER_COOLER).get_characteristic(CHAR_NAME).value
+    assert name == "Climate"
+    assert name != acc.display_name
+
+
+async def test_heater_cooler_without_switches_keeps_upstream_name(hass, hk_driver):
+    """A stock climate keeps upstream's Name, the accessory's own."""
+    set_climate(hass)
+    acc = await start(hass, hk_driver, HeaterCooler)
+
+    serv = acc.get_service(SERV_HEATER_COOLER)
+    assert serv.get_characteristic(CHAR_NAME).value == acc.display_name

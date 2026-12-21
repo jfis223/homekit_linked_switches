@@ -19,6 +19,7 @@ The HomeKit Device Aggregator (`homekit_device`) `air_conditioner` type sets thi
 - The switch follows its entity's state. While the entity is unavailable, the switch keeps its last value.
 - Changing the attribute's list rebuilds the accessory, even when the change arrives through a reload of the climate entity's own integration (which upstream's check for changed HVAC or fan modes misses). Renaming a linked entity rebuilds it too, so the tile shows the new name.
 - The Home app sorts a tile's services by name and ignores HomeKit's `ServiceLabelIndex` there, so the attribute's order is carried in the names: each starts with zero-width spaces, more for later services, because the Home app sorts a name with more of them later. The fan, which gets a name for this, has the fewest and comes first.
+- A HeaterCooler with switches names its main service "Climate" rather than the accessory's own name, which upstream uses (it needs some Name, or iOS Control Center toggles swing instead of power). With the accessory's name there, iOS 27.3 draws a large blank band above the dial; iOS 27.2 does not. Climate entities without switches keep upstream's name.
 - Linked entities are read straight from Home Assistant. Exclude them from the bridge so they don't also show as their own tiles.
 
 ## Install
@@ -39,7 +40,7 @@ make sync HA_VERSION=2027.1.0   # re-import upstream at that tag and re-apply th
 make install && make check && make patch
 ```
 
-The whole change lives in `patches/linked-switches.patch`: about 130 lines, mostly in `climate_base.py`, plus one call in each of `type_thermostats.py` and `type_heater_coolers.py`, and the manifest version. Patched spots are marked `[linked-switches patch]`. If a hunk stops applying after an upstream change, port it by hand and regenerate the patch with `make patch`.
+The whole change lives in `patches/linked-switches.patch`: about 130 lines, mostly in `climate_base.py`, plus one call in each of `type_thermostats.py` and `type_heater_coolers.py`, the HeaterCooler service's name, and the manifest version. Patched spots are marked `[linked-switches patch]`. If a hunk stops applying after an upstream change, port it by hand and regenerate the patch with `make patch`.
 
 The current copy is home-assistant/core **2026.12.3**.
 

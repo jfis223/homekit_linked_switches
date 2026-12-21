@@ -41,11 +41,11 @@ make install && make check && make patch
 
 The whole change lives in `patches/linked-switches.patch`: about 130 lines, mostly in `climate_base.py`, plus one call in each of `type_thermostats.py` and `type_heater_coolers.py`, and the manifest version. Patched spots are marked `[linked-switches patch]`. If a hunk stops applying after an upstream change, port it by hand and regenerate the patch with `make patch`.
 
-The current copy is home-assistant/core **2026.12.2**.
+The current copy is home-assistant/core **2026.12.3**.
 
 ## Development
 
-`make install` (needs [uv](https://docs.astral.sh/uv/); fetches Python 3.14) then `make check`. The tests build real HeaterCooler and Thermostat accessories against a driver with pyhap's networking patched out. The harness is core's own `pytest-homeassistant` package, released with Home Assistant at the same version. Core's `test_type_thermostats.py`, `test_type_heater_coolers.py`, `test_type_fans.py`, `test_type_switches.py`, `test_climate_util.py`, `test_accessories.py` and `test_get_accessories.py` (304 tests) were also run against the patched copy at 2026.12.2 and pass.
+`make install` (needs [uv](https://docs.astral.sh/uv/); fetches Python 3.14) then `make check`. The tests build real HeaterCooler and Thermostat accessories against a driver with pyhap's networking patched out. The harness is core's own `pytest-homeassistant` package, released with Home Assistant at the same version. Core's `test_type_thermostats.py`, `test_type_heater_coolers.py`, `test_type_fans.py`, `test_type_switches.py`, `test_climate_util.py`, `test_accessories.py` and `test_get_accessories.py` (304 tests) were also run against the patched copy at 2026.12.2 and pass; at 2026.12.3 those plus `test_homekit.py` (358 tests) pass apart from two that fail the same way against stock core here (they need the demo integration's `hassil` and a fixture path).
 
 ## License
 

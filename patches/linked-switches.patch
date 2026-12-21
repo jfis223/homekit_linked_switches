@@ -1,6 +1,6 @@
 diff -ru --exclude __pycache__ homekit/climate_base.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/climate_base.py
---- homekit/climate_base.py	2026-12-16 11:57:45
-+++ homekit/climate_base.py	2026-12-16 11:50:29
+--- homekit/climate_base.py	2026-12-21 15:27:45
++++ homekit/climate_base.py	2026-12-21 15:24:55
 @@ -1,12 +1,14 @@
  """Base class shared by the climate accessory types."""
  
@@ -264,18 +264,18 @@ diff -ru --exclude __pycache__ homekit/climate_base.py /Users/tardis/code/jfis22
          self.char_fan_active = serv_fan.configure_char(
              CHAR_ACTIVE, value=1, setter_callback=self._set_fan_active
 diff -ru --exclude __pycache__ homekit/manifest.json /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/manifest.json
---- homekit/manifest.json	2026-12-16 11:57:45
-+++ homekit/manifest.json	2026-12-16 11:50:35
+--- homekit/manifest.json	2026-12-21 15:27:45
++++ homekit/manifest.json	2026-12-21 15:24:55
 @@ -16,5 +16,6 @@
      "PyQRCode==1.2.1",
      "base36==0.1.1"
    ],
-+  "version": "2026.12.2.1",
++  "version": "2026.12.3.1",
    "zeroconf": ["_homekit._tcp.local."]
  }
 diff -ru --exclude __pycache__ homekit/type_heater_coolers.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/type_heater_coolers.py
---- homekit/type_heater_coolers.py	2026-12-16 11:57:45
-+++ homekit/type_heater_coolers.py	2026-12-16 11:50:12
+--- homekit/type_heater_coolers.py	2026-12-21 15:27:45
++++ homekit/type_heater_coolers.py	2026-12-21 15:24:55
 @@ -312,6 +312,8 @@
  
          # Every service exists now, so they all get an explicit primary
@@ -286,8 +286,8 @@ diff -ru --exclude __pycache__ homekit/type_heater_coolers.py /Users/tardis/code
  
          # Fall back to the displayed target mode so turning Active on for a device
 diff -ru --exclude __pycache__ homekit/type_thermostats.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/type_thermostats.py
---- homekit/type_thermostats.py	2026-12-16 11:57:45
-+++ homekit/type_thermostats.py	2026-12-16 11:50:12
+--- homekit/type_thermostats.py	2026-12-21 15:27:45
++++ homekit/type_thermostats.py	2026-12-21 15:24:55
 @@ -269,6 +269,8 @@
  
          # Every service exists now, so they all get an explicit primary

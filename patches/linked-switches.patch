@@ -1,5 +1,5 @@
 diff -ru --exclude __pycache__ homekit/climate_base.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/climate_base.py
---- homekit/climate_base.py	2026-12-21 15:54:09
+--- homekit/climate_base.py	2026-12-21 20:50:24
 +++ homekit/climate_base.py	2026-12-21 15:24:55
 @@ -1,12 +1,14 @@
  """Base class shared by the climate accessory types."""
@@ -264,43 +264,19 @@ diff -ru --exclude __pycache__ homekit/climate_base.py /Users/tardis/code/jfis22
          self.char_fan_active = serv_fan.configure_char(
              CHAR_ACTIVE, value=1, setter_callback=self._set_fan_active
 diff -ru --exclude __pycache__ homekit/manifest.json /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/manifest.json
---- homekit/manifest.json	2026-12-21 15:54:09
-+++ homekit/manifest.json	2026-12-21 15:53:51
+--- homekit/manifest.json	2026-12-21 20:50:24
++++ homekit/manifest.json	2026-12-21 16:55:36
 @@ -16,5 +16,6 @@
      "PyQRCode==1.2.1",
      "base36==0.1.1"
    ],
-+  "version": "2026.12.3.3",
++  "version": "2026.12.3.4",
    "zeroconf": ["_homekit._tcp.local."]
  }
 diff -ru --exclude __pycache__ homekit/type_heater_coolers.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/type_heater_coolers.py
---- homekit/type_heater_coolers.py	2026-12-21 15:54:09
-+++ homekit/type_heater_coolers.py	2026-12-21 15:53:51
-@@ -204,8 +204,12 @@
-             CHAR_CURRENT_HEATER_COOLER_STATE,
-             CHAR_TARGET_HEATER_COOLER_STATE,
-             CHAR_CURRENT_TEMPERATURE,
--            CHAR_NAME,
-         ]
-+        # [linked-switches patch] TEST: no Name on the service when it has
-+        # switches, to see whether the Name causes the blank band above the
-+        # dial on iOS 27.3. Brings back upstream's Control Center bug.
-+        if not self.linked_switches:
-+            chars.append(CHAR_NAME)
-         if self._has_cool_threshold:
-             chars.append(CHAR_COOLING_THRESHOLD_TEMPERATURE)
-         if self._has_heat_threshold:
-@@ -235,7 +239,8 @@
-         serv = self.add_preload_service(SERV_HEATER_COOLER, chars)
- 
-         # Without a Name, iOS Control Center toggles Swing Mode instead of Active.
--        serv.configure_char(CHAR_NAME, value=self.display_name)
-+        if not self.linked_switches:  # [linked-switches patch] see above
-+            serv.configure_char(CHAR_NAME, value=self.display_name)
-         self.char_active = serv.configure_char(CHAR_ACTIVE, value=0)
-         self.char_current_state = serv.configure_char(
-             CHAR_CURRENT_HEATER_COOLER_STATE, value=HC_INACTIVE
-@@ -312,6 +317,8 @@
+--- homekit/type_heater_coolers.py	2026-12-21 20:50:24
++++ homekit/type_heater_coolers.py	2026-12-21 16:55:36
+@@ -312,6 +312,8 @@
  
          # Every service exists now, so they all get an explicit primary
          # flag; without one the Home app can pick its own tile service.
@@ -310,7 +286,7 @@ diff -ru --exclude __pycache__ homekit/type_heater_coolers.py /Users/tardis/code
  
          # Fall back to the displayed target mode so turning Active on for a device
 diff -ru --exclude __pycache__ homekit/type_thermostats.py /Users/tardis/code/jfis223/homekit_linked_switches/custom_components/homekit/type_thermostats.py
---- homekit/type_thermostats.py	2026-12-21 15:54:09
+--- homekit/type_thermostats.py	2026-12-21 20:50:24
 +++ homekit/type_thermostats.py	2026-12-21 15:24:55
 @@ -269,6 +269,8 @@
  

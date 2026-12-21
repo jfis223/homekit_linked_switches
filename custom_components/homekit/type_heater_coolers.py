@@ -204,12 +204,8 @@ class HeaterCooler(HomeKitClimateAccessory):
             CHAR_CURRENT_HEATER_COOLER_STATE,
             CHAR_TARGET_HEATER_COOLER_STATE,
             CHAR_CURRENT_TEMPERATURE,
+            CHAR_NAME,
         ]
-        # [linked-switches patch] TEST: no Name on the service when it has
-        # switches, to see whether the Name causes the blank band above the
-        # dial on iOS 27.3. Brings back upstream's Control Center bug.
-        if not self.linked_switches:
-            chars.append(CHAR_NAME)
         if self._has_cool_threshold:
             chars.append(CHAR_COOLING_THRESHOLD_TEMPERATURE)
         if self._has_heat_threshold:
@@ -239,8 +235,7 @@ class HeaterCooler(HomeKitClimateAccessory):
         serv = self.add_preload_service(SERV_HEATER_COOLER, chars)
 
         # Without a Name, iOS Control Center toggles Swing Mode instead of Active.
-        if not self.linked_switches:  # [linked-switches patch] see above
-            serv.configure_char(CHAR_NAME, value=self.display_name)
+        serv.configure_char(CHAR_NAME, value=self.display_name)
         self.char_active = serv.configure_char(CHAR_ACTIVE, value=0)
         self.char_current_state = serv.configure_char(
             CHAR_CURRENT_HEATER_COOLER_STATE, value=HC_INACTIVE
